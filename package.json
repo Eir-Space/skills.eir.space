@@ -1,0 +1,1 @@
+{"name":"skills-eir-pages","private":true,"scripts":{"build":"esbuild src/build.jsx --bundle --platform=node --loader:.js=jsx --jsx=automatic --packages=external --outfile=build.cjs && node build.cjs"},"dependencies":{"react":"19.0.0","react-dom":"19.0.0"},"devDependencies":{"esbuild":"0.25.12"}}

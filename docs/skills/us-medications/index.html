@@ -1,0 +1,44 @@
+<!doctype html><html lang="en"><head><meta charSet="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><link rel="preload" as="image" href="/brand/icon-dark.svg"/><link rel="preload" as="image" href="/brand/logo-colored.png"/><title>US Medications · Eir Skills</title><link rel="icon" href="/brand/icon-dark.svg"/><link rel="stylesheet" href="/style.css"/></head><body><div class="siteShell"><header class="topBar"><div class="frame topBarInner"><a href="/" class="brandLockup"><img src="/brand/icon-dark.svg" alt="Eir icon" width="46" height="46" class="brandIcon"/><span><img src="/brand/logo-colored.png" alt="Eir Space" width="148" height="30" class="brandWordmark"/><small>Eir skill registry</small></span></a><nav class="topNav" aria-label="Primary"><a href="/submit" class="navLink">Submit</a><a href="https://github.com/Eir-Space/eir-open/tree/main/skills" target="_blank" rel="noreferrer" class="navLink">Skills Repo</a><a href="https://github.com/Eir-Space/eir-open/tree/main/apps/skills-eir-cli" target="_blank" rel="noreferrer" class="navLink">CLI</a></nav></div></header><div class="siteContent"><main class="pageWrap"><a href="/" class="backLink">← Back to directory</a><section class="detailHero"><div><p class="eyebrow">@eir-space</p><h1>US Medications</h1><p class="lede">US FDA medication reference skill for uses, warnings, and interaction lookup across curated common medications and the broader label dataset.</p><div class="commandBar detailCommandBar"><span class="commandLabel">Install</span><code>npx @eir-space/skills add Eir-Space/eir-open --skill us-medications</code></div><div class="pillRow"><span class="pill tier verified">Verified</span><span class="pill review not_applicable">Not applicable</span></div></div><div class="detailActions"><a href="https://github.com/Eir-Space/eir-open" class="button solid" target="_blank" rel="noreferrer">Open GitHub Repo</a><a href="/submit" class="button ghost">Submit Update</a></div></section><section class="detailGrid"><div class="panel"><h2>Registry Metadata</h2><dl class="kvList"><div><dt>Skill name</dt><dd><code>us-medications</code></dd></div><div><dt>Skill path</dt><dd><code>skills/us-medications/</code></dd></div><div><dt>Version</dt><dd>0.1.0</dd></div><div><dt>Last reviewed</dt><dd>2026-03-09</dd></div><div><dt>Populations</dt><dd>general</dd></div><div><dt>Regions</dt><dd>united-states</dd></div><div><dt>Status</dt><dd>published</dd></div></dl></div><div class="panel"><h2>Capability Signals</h2><ul class="detailList"><li>Does not require health.md to be useful.</li><li>No linked file contract is declared.</li><li>A local SKILL.md is rendered directly on this page.</li><li>Current moderation tier: Verified.</li></ul></div><div class="panel"><h2>Badges &amp; Trust Signals</h2><div class="pillRow"><span class="pill soft">FDA Labels</span><span class="pill soft">Interaction Lookup</span><span class="pill soft">Large Dataset</span></div><p class="muted">This registry preserves review state, moderation tier, source links, and repo metadata so submissions can publish fast without losing context.</p></div><div class="panel"><h2>Source URLs</h2><ul class="linksList"><li><a href="https://open.fda.gov/apis/drug/label/" target="_blank" rel="noreferrer">https://open.fda.gov/apis/drug/label/</a></li><li><a href="https://www.fda.gov/drugs" target="_blank" rel="noreferrer">https://www.fda.gov/drugs</a></li></ul></div><div class="panel"><h2>Install / Use</h2><p class="muted">This registry is repo-first. Submit or update by pointing to a GitHub repo and skill path, similar to general skill directories.</p><pre class="codeBlock">npx @eir-space/skills add Eir-Space/eir-open --skill us-medications
+repo: https://github.com/Eir-Space/eir-open
+skill_path: skills/us-medications/</pre><p class="muted installNote">You can also fetch the hosted markdown directly and install from the file.</p><pre class="codeBlock">curl -fsSL https://skills.eir.space/skills/us-medications/skill.md -o SKILL.md</pre><a href="https://skills.eir.space/skills/us-medications/skill.md" class="inlineLink" target="_blank" rel="noreferrer">Open hosted SKILL.md</a></div><div class="panel markdownPanel"><div class="markdownMeta"><div><h2>SKILL.md</h2><p class="muted">Rendered directly from the local skill file used by this registry.</p></div><code>skills/us-medications/</code></div><div class="markdownBody"><h2>US Medications Skill</h2><p>Look up US FDA medication information including uses, warnings, and drug interactions.</p><h3>Data Source</h3><ul class="markdownList"><li>**FDA Drug Labels**: Official medication information from the US Food and Drug Administration</li><li>**81,212 medications** in the full database</li><li>**100 curated** common medications with instant access (no download needed)</li></ul><h3>Usage</h3><h4>Command Line</h4><pre class="markdownCode"><code># Look up a medication (uses curated data, falls back to full database)
+us-medications &quot;lisinopril&quot;
+
+# Search for medications (partial match)
+us-medications --search &quot;blood pressure&quot;
+
+# Look up drug interactions
+us-medications --interactions &quot;warfarin&quot;
+
+# Show database statistics
+us-medications --stats
+
+# Download full database (happens automatically on first full lookup)
+us-medications --download
+
+# List common curated medications
+us-medications --list
+
+# Help
+us-medications --help</code></pre><h4>JavaScript API</h4><pre class="markdownCode"><code>const {
+  lookupMedication,
+  searchMedications,
+  lookupInteractions,
+  downloadDatabase,
+  getDatabaseStats,
+  CURATED_MEDICATIONS,
+} = require(&#x27;us-medications&#x27;);
+
+// Look up a specific medication
+const med = await lookupMedication(&#x27;metformin&#x27;);
+console.log(med.uses, med.warnings);
+
+// Search for medications
+const results = await searchMedications(&#x27;diabetes&#x27;);
+results.forEach((m) =&gt; console.log(m.name));
+
+// Get drug interactions
+const interactions = await lookupInteractions(&#x27;lisinopril&#x27;);
+
+// Check if full database is available
+const stats = await getDatabaseStats();
+console.log(`${stats.totalMedications} medications available`);</code></pre><h3>Installation</h3><h4>npm (recommended)</h4><pre class="markdownCode"><code>npm install -g us-medications</code></pre><p>The full database (~7.5MB compressed) downloads automatically on first use.</p><h4>URL-based (OpenClaw)</h4><pre class="markdownCode"><code>https://birgermoell.github.io/us-medications/skill.md</code></pre><h3>Output Format</h3><p>Each medication includes:</p><ul class="markdownList"><li>**name**: Brand/generic name</li><li>**altNames**: Alternative names</li><li>**substances**: Active ingredients</li><li>**form**: Dosage form (oral, injection, etc.)</li><li>**rx**: Prescription required (true/false)</li><li>**uses**: FDA-approved indications</li><li>**warnings**: Safety information and contraindications</li><li>**interactions**: Drug-drug interactions (when available)</li></ul><h3>Data Management</h3><p>The full database is stored in <code>~/.us-medications/</code>:</p><ul class="markdownList"><li><code>medications.json</code> - Main medication database</li><li><code>interactions.json</code> - Drug interaction data</li></ul><p>To refresh data:</p><pre class="markdownCode"><code>us-medications --download --force</code></pre><h3>Common Medication Categories</h3><h4>Cardiovascular</h4><ul class="markdownList"><li>Lisinopril, Metoprolol, Amlodipine, Losartan, Atorvastatin</li></ul><h4>Diabetes</h4><ul class="markdownList"><li>Metformin, Insulin (various), Glipizide, Januvia</li></ul><h4>Pain/Inflammation</h4><ul class="markdownList"><li>Ibuprofen, Acetaminophen, Naproxen, Tramadol</li></ul><h4>Mental Health</h4><ul class="markdownList"><li>Sertraline, Escitalopram, Alprazolam, Trazodone</li></ul><h4>Antibiotics</h4><ul class="markdownList"><li>Amoxicillin, Azithromycin, Ciprofloxacin, Doxycycline</li></ul><h3>Disclaimer</h3><p>This tool provides FDA label information for educational purposes. **Always consult a healthcare professional** for medical advice. Do not use this tool for self-diagnosis or treatment decisions.</p></div></div></section></main></div><footer class="siteFooter"><div class="frame siteFooterInner"><div><img src="/brand/logo-colored.png" alt="Eir Space" width="180" height="48" class="footerLogo"/><p class="eyebrow">Medical agent registry</p><p class="footerCopy">Build medical agents with skills that add context, safer defaults, and better next actions.</p></div><div class="footerLinks"><a href="https://github.com/Eir-Space/skills.eir.space" target="_blank" rel="noreferrer">App source</a><a href="https://github.com/Eir-Space/eir-open/tree/main/skills" target="_blank" rel="noreferrer">Skills repo</a></div></div></footer></div></body></html>
